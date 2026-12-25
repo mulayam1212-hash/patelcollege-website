@@ -1,0 +1,234 @@
+@font-face{font-family:Khand;src:url(fonts/khand-latin-600-normal.woff2);font-weight:600;font-display:swap;unicode-range:U+0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+20AC}
+@font-face{font-family:Khand;src:url(fonts/khand-latin-700-normal.woff2);font-weight:700;font-display:swap;unicode-range:U+0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+20AC}
+@font-face{font-family:Khand;src:url(fonts/khand-devanagari-700-normal.woff2);font-weight:700;font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-600-normal.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Kalam;src:url(fonts/kalam-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-600-normal.woff2);font-weight:600;font-display:swap}
+
+/* --hd is the height of the pinned header and --qb of the pinned phone bar. app.js measures both; these are the fallbacks. */
+/* --col is the side margin that lines an edge-to-edge strip up with the 1240px column of the sections */
+:root{color-scheme:light;--navy:#1c2a6b;--red:#c21f30;--mag:#861a63;--sky:#a9d3f1;--ink:#141c40;--soft:#4b5273;--gut:20px;--col:var(--gut);--hd:102px;--qb:0px}
+@supports(width:max(1px,2px)){:root{--gut:max(5vw,16px);--col:max(var(--gut),calc(50% - 620px))}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 12px);scroll-padding-bottom:24px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,[lang=hi]{font-family:Khand,"Noto Sans Devanagari",sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:44px;font-size:clamp(38px,5vw,64px)}h3{font-size:28px}p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.prog :focus-visible,footer :focus-visible{outline-color:#fff}
+.lab :focus-visible{outline-color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;padding:12px 16px;z-index:20;font-weight:600}.skip:focus{top:12px}
+.in{max-width:1240px;margin-left:auto;margin-right:auto}.band{padding:72px var(--gut);padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+.lede{margin-top:14px;max-width:44ch;font-size:18px}.lede.wide2{max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;text-align:center;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#a31625}.btn:active{transform:none}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}.btn.alt:hover{background:#eef1fb}
+
+/* Signboard header, after the banner on the building */
+.sign{position:sticky;top:0;z-index:10;background:#fff}
+.sign .row{display:flex;align-items:center;gap:12px 26px;padding:9px var(--col)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;font:700 22px/.98 Khand,sans-serif;font-size:clamp(19px,1.9vw,25px);text-transform:uppercase;color:var(--navy)}
+.brand b{display:block;color:var(--red)}.brand svg{width:52px;height:52px;flex:none}
+.sign nav{display:flex;gap:4px}.sign nav a{padding:12px;text-decoration:none;font-weight:600}.sign nav a:hover{color:var(--red)}
+.strip{background:var(--mag);color:#fff;padding:5px var(--col);font-size:14px;display:flex;justify-content:space-between;gap:16px}
+
+/* Hero: the photograph of the college under a sky that app.js colours by the hour. Registering the two sky colours lets them ease from one hour to the next. */
+@property --s1{syntax:"<color>";inherits:false;initial-value:#8fc6ee}
+@property --s2{syntax:"<color>";inherits:false;initial-value:#fdebc8}
+.hero{transition:--s1 .4s linear,--s2 .4s linear,color .4s linear;position:relative;z-index:0;height:calc(100vh - var(--hd) - var(--qb));min-height:520px;max-height:860px;overflow:hidden;isolation:isolate;background:linear-gradient(var(--s1,#8fc6ee),var(--s2,#fdebc8) 75%);color:var(--ht,var(--ink))}
+@supports(height:100svh){.hero{height:calc(100svh - var(--hd) - var(--qb))}}
+@supports(width:max(1px,2px)){.hero{max-height:max(860px,44vw)}}
+.stars{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-3;opacity:var(--night,0);transition:opacity .4s linear;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 20%,#fff,transparent),radial-gradient(1px 1px at 40% 85%,#fff,transparent);background-size:210px 170px}
+.orb{position:absolute;z-index:-2;width:110px;height:110px;margin:-55px;border-radius:50%;left:var(--ox,30%);top:var(--oy,30%);background:var(--oc,#fff3c4);box-shadow:0 0 0 22px #fff3,0 0 0 52px #fff2}
+.bld{position:absolute;z-index:-1;width:140vw;height:105vw;left:-40vw;top:calc(56% - 18.5vw)}
+.bld>*,.bld img{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.bld img{filter:brightness(1.18)}
+/* The evening shade is a second copy of the photograph, flattened to navy by the #sil filter in index.html */
+.shade{opacity:var(--sd,0);pointer-events:none;transition:opacity .4s linear}
+.win g{opacity:0;cursor:pointer;transition:opacity .5s}.win g.on{opacity:.9}
+.win path{fill:none;stroke:#6b4310;stroke-width:5;opacity:.55}
+@media(hover:hover){.win g:not(.on):hover{opacity:.3}}
+.hero .say{position:absolute;left:39vw;right:var(--col);top:44px;top:clamp(28px,6.5vh,68px);pointer-events:none}
+/* Sized so the headline sits on two lines beside the tower and leaves room for the programme buttons above the roof */
+.hero h1{font-size:56px;font-size:clamp(40px,5.3vw,74px);line-height:.92}
+.hero .hi{font-size:26px;font-size:clamp(22px,2.2vw,32px);margin-top:14px}
+.deg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;font-weight:600}
+.deg a{pointer-events:auto;display:grid;place-items:center;min-width:72px;height:48px;padding:5px 14px 0;border-radius:6px;background:#fff;color:var(--navy);font:700 30px/1 Khand,sans-serif;text-decoration:none;transition:transform .15s,background .2s}
+.deg a:hover{transform:translateY(-2px);background:#ffcf4d}.deg a:active{transform:none}
+.deg a:focus-visible{outline-color:var(--ht,var(--ink))}
+.deg>span{margin-left:6px}
+.dial{position:absolute;right:var(--col);bottom:24px;width:440px;width:min(440px,calc(100% - 32px));background:#fff;color:var(--ink);padding:12px 16px 12px 18px;border-radius:8px}
+.dial .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
+.dial output{font:700 24px/1 Khand,sans-serif;color:var(--red);white-space:nowrap}
+.dial .row2{display:flex;align-items:center;gap:10px}.dial .row2 input{flex:1}
+.dial small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}.dial .tap{display:none}
+.lamp{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 14px 0 9px;border:2px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;transition:background .2s}
+.lamp svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lamp[aria-pressed=true]{background:#ffcf4d}.lamp[aria-pressed=true] path:first-child{fill:#fff}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--tr,#cfd4ea)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--tr,#cfd4ea)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#ffb81c;border:4px solid #fff;box-shadow:0 1px 6px #0006}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ffb81c;border:4px solid #fff;box-shadow:0 1px 6px #0006}
+.dial input{--tr:linear-gradient(90deg,#f7b27a,#8fc6ee 25%,#8fc6ee 60%,#ef8a4c 80%,#141a4a)}
+
+.facts{background:var(--navy);color:#fff;padding:26px var(--gut)}
+.facts dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 40px;margin:0 auto}
+.facts dt{font-size:15px;color:#cdd4f7}.facts dd{margin:0;font:600 24px/1.1 Khand,sans-serif}
+
+/* Programme finder */
+.find{background:var(--sky)}
+.find .in{display:grid;grid-template-columns:5fr 7fr;gap:40px 6vw;align-items:center}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;display:flex;align-items:center;min-height:50px;padding:10px 18px;background:#fff;border-radius:6px;cursor:pointer;font-weight:600;transition:background .2s,color .2s}
+.opts input{position:absolute;opacity:0;top:0;left:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label.on{background:var(--navy);color:#fff}
+.opts label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+@supports selector(:has(a)){.opts label:focus-within{outline:0}.opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}}
+.ans{display:flex;align-items:center;gap:20px;background:#fff;border-radius:8px;padding:18px 22px;flex-wrap:wrap}
+.ans b{font:700 72px/.8 Khand,sans-serif;color:var(--red);padding-top:8px}.ans p{flex:1 1 220px}
+
+/* Programmes and the tea stall */
+.prog{background:var(--pc,var(--navy));color:#fff;transition:background .5s}
+.tabs{display:flex;gap:10px;gap:clamp(6px,1.4vw,18px);margin:28px 0 34px}
+.tabs button{flex:1;background:#ffffff1f;border:0;border-radius:8px 8px 0 0;padding:16px 12px 8px;text-align:left;font:700 40px/.85 Khand,sans-serif;font-size:clamp(38px,7vw,96px);box-shadow:inset 0 -6px #ffffff40;transition:background .3s}
+.tabs button:hover{background:#ffffff38}.tabs button[aria-selected=true]{background:#fff;color:var(--pc,var(--navy));box-shadow:none}
+.pane{display:grid;grid-template-columns:5fr 6fr;gap:34px 5vw;align-items:start}
+.info{display:none}.info.on{display:block}
+.info h3{font-size:34px;font-size:clamp(28px,3vw,40px)}.info>p{margin-top:12px;max-width:56ch}
+.info dl{margin:18px 0 26px}.info dl div{display:grid;grid-template-columns:9em 1fr;padding:10px 0;border-top:1px solid #ffffff4d}.info dd{margin:0;font-weight:600}
+.lab{background:#fff;color:var(--ink);border-radius:8px}
+.stall{position:sticky;top:var(--hd);z-index:1;border-radius:8px 8px 0 0;overflow:hidden;background:#ffe2a8}
+.stall.free{position:relative;top:auto}
+.stall svg{display:block;width:100%;height:auto}
+/* --sh is the height of the stall picture while it is pinned, set by app.js */
+.lab .do button,.lab .do input{scroll-margin-top:calc(var(--sh,0px) + 16px)}
+.lab .do{padding:20px 22px 24px}.lab .do>p:first-child{margin-bottom:12px}
+.code{background:#10163a;color:#e7ebff;border-radius:6px;padding:10px 0;font:15px/36px ui-monospace,Menlo,Consolas,monospace;margin-bottom:14px;overflow-x:auto}
+.code div{padding:0 16px;white-space:pre;transition:background .15s}.code div.now{background:#ffb81c;color:#10163a}
+/* The two lines with a box are taller, so one box never covers the other */
+.code div:nth-child(-n+2){line-height:46px}
+.code input{width:76px;height:44px;margin-top:-1px;margin-bottom:-1px;vertical-align:middle;background:#fff;color:#10163a;border:0;border-radius:4px;padding:0 8px;font-size:17px;box-shadow:inset 0 0 0 4px #10163a}
+.code div.now input{box-shadow:inset 0 0 0 4px #ffb81c}
+.code input:focus-visible{outline-color:#ffb81c;outline-offset:-3px}
+.runrow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 14px}
+.out{flex:1 1 190px;display:flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:6px;background:#eef1fb;font:600 16px/1.3 ui-monospace,Menlo,Consolas,monospace}
+.out.idle{font-weight:400;color:var(--soft)}
+.sl{display:grid;grid-template-columns:8.5em 1fr 4em;align-items:center;gap:10px}.sl b{font:700 24px/1 Khand,sans-serif;text-align:right}
+.bar{display:grid;grid-template-columns:8.5em 1fr 4em;align-items:center;gap:10px;margin-top:6px}.bar i{display:block;height:20px;border-radius:3px;transition:width .25s}.bar b{font:700 22px/1 Khand,sans-serif;text-align:right;padding-top:3px}
+#b-i{background:var(--navy)}#b-x{background:var(--red)}
+.res{font:700 30px/1.05 Khand,sans-serif;margin-top:14px}.res+p{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button,.pick button{min-height:44px;border:2px solid var(--mag);background:#fff;color:var(--mag);border-radius:6px;padding:6px 14px;font-weight:600}
+.chips button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--mag);color:#fff}
+#m-q{font-size:26px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.say2{min-height:3.2em}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.prop{opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s}.prop.on{opacity:1;transform:none}
+.steam{animation:st 2.6s ease-in-out infinite}@keyframes st{50%{transform:translateY(-7px)}}
+
+/* Admission steps and the document folder */
+.adm{background:#fff;padding-bottom:0}.steps{list-style:none;margin:34px 0 60px;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.steps li{position:relative;padding-right:22px}.steps li:not(:last-child)::before{content:"";position:absolute;left:32px;right:-32px;top:27px;height:10px;background:var(--sky)}
+.steps b{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;font:700 36px/1 Khand,sans-serif;padding-top:5px;margin-bottom:16px;border:5px solid #fff}
+.steps p{color:var(--soft)}
+.docs{display:grid;grid-template-columns:5fr 7fr;grid-template-areas:"f h" "f l";gap:22px 6vw;align-items:start;background:#ffcf4d;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:56px var(--gut)}
+@supports(width:max(1px,2px)){.docs{padding:clamp(40px,5vw,72px) max(var(--gut),calc(50vw - 620px))}}
+.dh{grid-area:h}.dh p{margin-top:10px;max-width:52ch}.dl{grid-area:l}
+.fold{grid-area:f;align-self:center;position:relative;z-index:0;height:390px;max-width:420px;width:100%;margin:auto;--fx:0px}
+.fold .back,.fold .front{position:absolute;left:var(--fx);right:var(--fx);bottom:0;border-radius:10px;background:#a9672c}
+.fold .back{height:240px}.fold .back::before{content:"";position:absolute;left:0;top:-24px;width:45%;height:40px;border-radius:10px 10px 0 0;background:inherit}
+.fold .front{z-index:20;height:200px;background:#c98240;display:grid;place-content:center;text-align:center;color:#2b1606;font-weight:600}
+.fold .front b{font:700 76px/.8 Khand,sans-serif}
+#papers{position:absolute;top:0;bottom:0;left:var(--fx);right:var(--fx)}
+.paper{position:absolute;left:8%;width:84%;height:210px;bottom:20px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px #0002;padding:2px 14px;font-size:14px;line-height:1.35;font-weight:600;white-space:nowrap;overflow:hidden;transform:translateY(-130px);opacity:0;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+.paper.on{opacity:1;transform:translateY(calc(var(--i)*-22px + 6px)) rotate(var(--r))}
+#d-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+#d-list label{display:flex;gap:12px;align-items:center;min-height:54px;padding:6px 0;border-bottom:1px solid #0003;cursor:pointer;font-weight:600;line-height:1.25}
+#d-list small{display:block;font-size:14px;font-weight:400}
+#d-list input{width:24px;height:24px;margin:0;accent-color:var(--navy);flex:none}
+.tell{font:700 26px/1.1 Khand,sans-serif;margin-top:18px;min-height:1.1em}
+.docs .note{margin-top:6px;color:#3b3200}
+
+/* Letter */
+.let{background:var(--sky)}.let .in{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;gap:0 5vw;align-items:start}
+.lh{grid-column:1;grid-row:1}.la{grid-column:1;grid-row:2}.sheet{grid-column:2;grid-row:1/3}
+.let .how{margin:16px 0 22px;max-width:42ch}.send{display:grid;gap:10px;max-width:340px}
+.msg{font-weight:600;min-height:1.6em;margin-top:12px}
+#l-plain{display:block;width:100%;margin-top:8px;padding:10px;border:2px solid var(--ink);border-radius:6px;background:#fff;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.let .fine{font-size:15px;margin-top:14px;max-width:46ch;overflow-wrap:anywhere}
+.sheet{background:linear-gradient(90deg,#0000 54px,#d2606a 54px 56px,#0000 56px),repeating-linear-gradient(#0000 0 37px,#b9cbe6 37px 38px),#fff;padding:38px 24px 38px 76px;padding-right:clamp(16px,3vw,40px);font:20px/38px Kalam,cursive;color:#1b2f8b;box-shadow:0 14px 30px #1c2a6b40;transform:rotate(-.6deg)}
+.sheet input,.sheet select{height:44px;margin-top:-6px;margin-bottom:-6px;vertical-align:middle;padding:0 8px;border:0;border-radius:0;max-width:100%;color:#1b2f8b;background:repeating-linear-gradient(90deg,#1b2f8b 0 6px,#0000 6px 10px) 0 calc(50% + 16px)/100% 2px no-repeat,linear-gradient(#fff3b8,#fff3b8) 0 50%/100% 32px no-repeat}
+.sheet input{width:11em}
+.sheet select{appearance:none;-webkit-appearance:none;padding-right:28px;background:linear-gradient(45deg,#0000 50%,#1b2f8b 50%) calc(100% - 14px) 50%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,#1b2f8b 50%) calc(100% - 7px) 50%/7px 7px no-repeat,repeating-linear-gradient(90deg,#1b2f8b 0 6px,#0000 6px 10px) 0 calc(50% + 16px)/100% 2px no-repeat,linear-gradient(#fff3b8,#fff3b8) 0 50%/100% 32px no-repeat}
+.sheet input:focus-visible,.sheet select:focus-visible{outline-offset:-4px}
+.sheet ::placeholder{color:#44519f;opacity:1}
+.sheet [aria-invalid=true]:not(:focus-visible){outline:2px solid #c21f30;outline-offset:-6px}
+.sheet .err{font:600 16px/38px "Hanken Grotesk",system-ui,sans-serif;color:#a80f1f}
+.sheet .sg{font-weight:700;font-size:26px;overflow-wrap:anywhere}
+
+footer{background:var(--navy);color:#fff;padding:52px var(--gut) 40px}
+footer .in{display:grid;grid-template-columns:5fr 4fr 4fr;gap:30px 5vw}footer h3{font-size:24px;margin-bottom:8px}footer .brand,footer .brand b{color:#fff}
+footer .creds{margin-top:14px;color:#cdd4f7;max-width:40ch}
+footer a{overflow-wrap:anywhere;display:inline-block;padding:10px 0;line-height:1.4}footer .fine{grid-column:1/-1;font-size:14px;color:#cdd4f7;border-top:1px solid #ffffff40;padding-top:18px}
+.quick{display:none}
+
+@media(max-width:860px){
+ :root{--hd:94px;--qb:64px}html{scroll-padding-bottom:calc(var(--qb) + 20px)}
+ .sign nav,.sign .btn,.strip span+span{display:none}
+ /* The building now follows the headline, sized by --bw so the first row of windows clears the slider */
+ .hero{display:flex;flex-direction:column;align-items:flex-start;min-height:400px;max-height:760px;--bw:200vw}
+ .hero .say{position:static;flex:none;order:-1;padding:16px var(--gut) 0}.hero h1{font-size:44px;font-size:clamp(36px,11.5vw,76px)}
+ .hero .hi{margin-top:8px}.deg{margin-top:10px}
+ .bld{position:relative;flex:none;left:auto;top:auto;width:var(--bw);height:calc(var(--bw)*.75);margin:-4px 0 0 calc(var(--bw)*-.25)}
+ /* --bt is the top of the building and --up the height of the sun, both set by app.js */
+ .orb{width:76px;height:76px;margin:-38px;left:calc(52% + var(--ox,30%)*.45);top:calc(var(--bt,170px) + var(--bw)*.165 - var(--up,.8)*var(--bw)*.09)}
+ .dial{right:16px;bottom:14px}
+ .facts dl,.find .in,.pane,footer .in{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:1fr;gap:24px;margin-bottom:44px}.steps li:not(:last-child)::before{left:27px;right:auto;width:10px;top:32px;bottom:-56px;height:auto}
+ .steps li{padding:4px 0 0 84px;min-height:64px}.steps b{position:absolute;left:0;top:0}
+ /* The folder shrinks to a strip that stays in view while the list is ticked */
+ .docs{display:block;padding-top:36px;padding-bottom:40px}
+ .fold{position:sticky;top:var(--hd);z-index:2;height:128px;max-width:none;width:auto;margin:16px calc(var(--gut)*-1) 6px;background:#ffcf4d;box-shadow:0 10px 8px -8px #5a3d0040;--fx:var(--gut)}
+ .fold .back{bottom:12px;height:78px}.fold .back::before{top:-12px;height:24px}
+ .fold .front{bottom:12px;height:56px;display:flex;align-items:center;justify-content:center;gap:10px}
+ .fold .front b{font-size:44px;padding-top:6px}
+ #papers{bottom:12px}
+ .paper{height:60px;bottom:8px;padding:0;font-size:0;transform:translateY(-60px)}
+ .paper.on{transform:translateY(calc(var(--i)*-6px - 4px)) rotate(var(--r))}
+ #d-list input,#d-prog input{scroll-margin-top:160px}
+ /* The letter section follows the page order here: heading, letter, then the buttons that send it */
+ .let .in{display:block}.let .how{margin:14px 0 18px;max-width:none}.sheet{margin-bottom:18px;transform:none;padding-left:44px;font-size:18px;background:linear-gradient(90deg,#0000 30px,#d2606a 30px 32px,#0000 32px),repeating-linear-gradient(#0000 0 37px,#b9cbe6 37px 38px),#fff}
+ .send{max-width:none}.let .fine{max-width:none}
+ .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;z-index:9;background:#fff;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 #141c4026}
+}
+/* The building is as wide as the screen height allows while its first row of windows still clears the slider */
+@supports(height:100svh){@media(max-width:860px){.hero{--bw:clamp(140vw,calc((100svh - 353px - 31.74vw)*4),200vw)}}}
+/* The sun and moon never rise into the words above the building */
+@supports(width:max(1px,2px)){@media(max-width:860px){.fold{--fx:max(var(--gut),calc(50% - 230px))}.docs{padding-top:36px;padding-bottom:40px}
+ .orb{top:max(calc(var(--bt,170px) + 48px),calc(var(--bt,170px) + var(--bw)*.165 - var(--up,.8)*var(--bw)*.09))}}}
+@media(max-width:560px){
+ #d-list,.pick{grid-template-columns:1fr}.brand svg{width:44px;height:44px}
+ .sl{grid-template-columns:6.6em 1fr 3.4em}.bar{grid-template-columns:6.6em 1fr 3.6em}.lab .do{padding:16px}.info dl div{grid-template-columns:7.5em 1fr}
+ /* A two-row slider card, so the first screen has room for the programme buttons */
+ .dial{left:16px;width:auto;padding:6px 12px 6px 14px}.dial .wide,.dial small,.deg .more{display:none}.dial .row2{margin-top:-4px}
+ /* The hint about the windows moves up beside the label, and the clock sits clear of the switch below it */
+ .dial .top{justify-content:flex-start;gap:6px}.dial .tap{display:inline;font-weight:400;font-size:14px;color:var(--soft)}.dial .tap::before{content:"\b7\a0"}.dial output{margin-left:auto;transform:translateY(-3px)}
+ .deg{gap:8px;font-size:14px}.deg a{min-width:52px;height:44px;padding:4px 8px 0;font-size:26px}.deg>span{margin-left:2px}
+}
+/* Short phone screens: the slider card drops to one row */
+@media(max-width:560px) and (max-height:620px){.dial .top{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dial .row2{margin-top:0}}
+@media(max-width:350px){.dial .tap{display:none}}
+@media(max-width:340px){.code{font-size:14px}.code div{padding:0 12px}.deg>span{display:none}}
+/* Short screens, such as a phone held sideways: nothing stays pinned */
+@media(max-height:559px){
+ :root{--hd:0px;--qb:0px}.sign,.quick{position:static}.stall,.fold{position:relative;top:auto}
+ .hero{height:480px;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
